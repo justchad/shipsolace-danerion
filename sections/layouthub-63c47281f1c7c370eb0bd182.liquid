@@ -1,0 +1,288 @@
+{% comment %}
+ LayoutHub (https://layouthub.com)
+ You SHOULD NOT modify source code in this page because
+ It is automatically generated from LayoutHub
+ {% endcomment %} 
+ 
+ <div class="lh-sections-wrapper" data-id="63c47281f1c7c370eb0bd182" data-type="blog">
+<section id="" data-section-id="FbvtMUXqYe" data-section="blog-list-2" data-dev="le-vi" data-lh-page-id="414" data-lh-page-name="Blog List - Ozzy" data-layouthub="section">  
+ 
+
+{%- assign tpl =  template | replace: '.', ' ' | truncatewords: 1, '' | handle  -%}
+        {% assign string_cate = blog.title | append: "|" | append: blog.handle %}
+        {%- if tpl != 'blog' and blog == blank -%}
+           
+            {% assign handle_blog = 'pokemon-blog' %}
+           
+          {% assign blog = blogs[handle_blog] %}
+        {%- endif -%}
+        {% assign list_cate = string_cate | split: "," %}<div class="lh-wrapper lh-blog-section" data-blog-handle="">
+  <include data-live-bl_background data-live-b_title data-live-show_count data-live-b_post data-live-title_full data-name="content" data-id="1">  
+ <div class="lh-banner" style="background: url('https://cdn.shopify.com/s/files/1/0634/7194/3915/t/16/assets/sfgsdg_Ge2k.jpg?v=1673820013541') center center/cover no-repeat scroll;" data-hub-attr-state="class%3D%22lh-banner%22%20style%3D%22background%3A%20url('%257B%253A%257Bsection.settings.bl_background%257D%253A%257D')%20center%20center%2Fcover%20no-repeat%20scroll%3B%22"  data-hub-attr-bl_background data-lh-image-helper="bl_background">
+  <div class="lh-banner-content">
+    <h3  data-lhi="b_title" data-lh-lang>{{'FbvtMUXqYe.lh_2q_title' | t }}</h3>
+     
+  </div>
+</div>
+<div class="lh-container">
+  <div class="lh-row">
+    <div class="lh-col-md-12">
+      <div class="lh-article-grid full_text" data-hub-attr-state="class%3D%22lh-article-grid%20%257B%253A%257Bsection.settings.title_full%257D%253A%257D%22"  data-hub-attr-title_full >
+        {%- if blog != blank -%}
+      {%-paginate blog.articles by 12-%}
+      <div class="lh-item-blog">
+      <div class="lh-row">
+        {%- for item in blog.articles -%}
+        <div class="lh-item-article">
+          <div class="lh-article-image">
+            <a href="{{item.url}}">
+               
+                <img src="{{item.image | img_url : '380x278_crop_center'}}" alt="{{item.title}}">
+               
+            </a>
+          </div>
+          <div class="lh-article-info">
+          <h5 class="lh-article-title">
+              <a href="{{item.url}}">{{item.title}}</a>
+          </h5>
+          <div class="lh-article-head">
+            By <span class="lh-article-author">{{ item.author }}</span>
+            <span class="lh-elippse"></span>
+            <span class="lh-article-date">{{item.published_at | date: "%d/%m/%y" }}</span>
+          </div>
+          <div class="lh-article-excerpt">
+            {% if item.excerpt.size > 0 %}
+            <p>
+              {{ item.excerpt | strip_html | truncate : 150 }}
+            </p>
+            {% else %}
+            <p>
+              {{ item.content | strip_html | truncate : 150 }}
+            </p>
+            {% endif %}
+          </div>
+          <a href="{{item.url}}" class="lh-readmore-btn">Read More</a>
+        </div>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+        <div class="lh-page-numbers">
+          <ul class="lh-pagination_pages">
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+              <li class="lh-item-pagination">
+                <a href="{{ part.url }}" class="lh-numbers">{{ part.title }}</a>
+              </li>
+              {%- else -%}
+                {%- if part.title == paginate.current_page -%}
+                  <li class="lh-item-pagination"><span class="lh-numbers current">{{ part.title }}</span></li>
+                {%- else -%}
+                  <li class="lh-item-pagination"><span class="lh-numbers">{{ part.title }}</span></li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="lh-message" >
+        <p>Empty content. Please select category to preview</p>
+        <div class="lh-wrap-btn" >
+          <a href="javascript:void(0)" >Select category</a>
+        </div>
+      </div>
+    {%- endif -%}</div>
+    </div>
+  </div>
+</div>  </include></div>
+ 
+  </section><section id="" data-section-id="oynp7yu8x8" data-section="collections-8" data-dev="trong-dai" data-lh-page-id="1088" data-lh-page-name="Christmas Day - Landing" data-layouthub="section">  
+  
+
+
+
+
+<div class="lh-wrapper">
+
+  <div class="lh-container">
+
+    <h3 class="lh-heading"  data-lhi="heading" data-lh-lang>{{'oynp7yu8x8.heading' | t }}</h3>
+
+    
+
+    <div class="lh-nav-none lh-dots-none" >
+
+      <div class="lh-cl-slider swiper-container">
+
+        <div class="swiper-wrapper">
+
+           <div class="swiper-slide">
+
+              <div class="lh-item">
+
+                <div class="lh-img"  data-lhi="items[0]img" data-lhis="items-img"><img src="https://cdn.shopify.com/s/files/1/0634/7194/3915/t/16/assets/sealed_6dBz.jpg?v=1673830251732" /></div>
+
+                <h5 class="lh-btn"  data-lhi="items[0]title" data-lh-lang data-lhi-child="a" data-lhis="items-title"><a target="_blank" href="https://www.danireon.com/collections/pokemon-sealed" data-ga-action="tracking" data-ga-label="Title" data-lhlink>{{'oynp7yu8x8.lh_ku5mxb_title' | t }}</a></h5>
+
+              </div>
+
+            </div>
+
+           <div class="swiper-slide">
+
+              <div class="lh-item">
+
+                <div class="lh-img"  data-lhi="items[1]img" data-lhis="items-img"><img src="https://cdn.shopify.com/s/files/1/0634/7194/3915/t/16/assets/preorder_HBr0.jpg?v=1673830345114" /></div>
+
+                <h5 class="lh-btn"  data-lhi="items[1]title" data-lh-lang data-lhi-child="a" data-lhis="items-title"><a target="_blank" href="https://www.danireon.com/collections/pokemon-pre-orders" data-ga-action="tracking" data-ga-label="Title" data-lhlink>{{'oynp7yu8x8.lh_ku5mxa_title' | t }}</a></h5>
+
+              </div>
+
+            </div>
+
+           <div class="swiper-slide">
+
+              <div class="lh-item">
+
+                <div class="lh-img"  data-lhi="items[2]img" data-lhis="items-img"><img src="https://cdn.shopify.com/s/files/1/0634/7194/3915/t/16/assets/accessories_eoA5.jpg?v=1673830288946" /></div>
+
+                <h5 class="lh-btn"  data-lhi="items[2]title" data-lh-lang data-lhi-child="a" data-lhis="items-title"><a target="_blank" href="https://www.danireon.com/collections/pokemon-tcg-accessories" data-ga-action="tracking" data-ga-label="Title" data-lhlink>{{'oynp7yu8x8.lh_ku5mx9_title' | t }}</a></h5>
+
+              </div>
+
+            </div>
+
+           <div class="swiper-slide">
+
+              <div class="lh-item">
+
+                <div class="lh-img"  data-lhi="items[3]img" data-lhis="items-img"><img src="https://cdn.shopify.com/s/files/1/0634/7194/3915/t/16/assets/pokemonsingles_aPmH.jpg?v=1673820722453" /></div>
+
+                <h5 class="lh-btn"  data-lhi="items[3]title" data-lh-lang data-lhi-child="a" data-lhis="items-title"><a target="_blank" href="https://www.danireon.com/collections/pokemon-singles-all" data-ga-action="tracking" data-ga-label="Title" data-lhlink>{{'oynp7yu8x8.lh_ku5mx8_title' | t }}</a></h5>
+
+              </div>
+
+            </div>
+
+           
+
+        </div>
+
+        <div class="swiper-button-prev">
+
+          <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" width="512" height="512" x="0" y="0" viewBox="0 0 443.52 443.52" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g transform="matrix(-1,-1.2246467991473532e-16,1.2246467991473532e-16,-1,443.52000427246094,443.5206365585327)"><g xmlns="http://www.w3.org/2000/svg"><g><path d="M336.226,209.591l-204.8-204.8c-6.78-6.548-17.584-6.36-24.132,0.42c-6.388,6.614-6.388,17.099,0,23.712l192.734,192.734 L107.294,414.391c-6.663,6.664-6.663,17.468,0,24.132c6.665,6.663,17.468,6.663,24.132,0l204.8-204.8 C342.889,227.058,342.889,216.255,336.226,209.591z" data-original="#000000" style="" class=""></path></g></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g></g></svg>
+
+        </div>
+
+        <div class="swiper-button-next">
+
+          <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" width="512" height="512" x="0" y="0" viewBox="0 0 443.52 443.52" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g transform="matrix(1,2.4492935982947064e-16,-2.4492935982947064e-16,1,5.684341886080802e-14,-5.684341886080802e-14)"><g xmlns="http://www.w3.org/2000/svg"><g><path d="M336.226,209.591l-204.8-204.8c-6.78-6.548-17.584-6.36-24.132,0.42c-6.388,6.614-6.388,17.099,0,23.712l192.734,192.734 L107.294,414.391c-6.663,6.664-6.663,17.468,0,24.132c6.665,6.663,17.468,6.663,24.132,0l204.8-204.8 C342.889,227.058,342.889,216.255,336.226,209.591z"  data-original="#000000" style="" class=""></path></g></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g><g xmlns="http://www.w3.org/2000/svg"></g></g></svg>
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+   </section><section id="" data-section-id="ws59l8ljfl" data-section="blog-11" data-lh-page-id="456" data-lh-page-name="HomePage - House Decor" data-layouthub="section">  
+ 
+
+	<div class="lh-blog-block">
+
+		<div class="lh-blog-wrapper">
+
+			<div class="lh-container lh-p">
+
+				<div class="lh-row">
+
+					<div class="lh-col-md-12">
+
+						<div class="lh-blog-title-wraper">
+
+							<div class="lh-blog-title">
+
+								<h3 class="lh-blog-title-item"  data-lhi="title" data-lh-lang>{{'ws59l8ljfl.title' | t }}</h3>
+
+								<p class="lh-blog-sub-title"  data-lhi="sub_title" data-lh-lang></p>
+
+							</div>
+
+						</div>
+
+					</div>
+
+					
+
+				</div>
+
+				<div class="lh-row lh-blog-info ellipsis" data-hub-attr-state="class%3D%22lh-row%20lh-blog-info%20%257B%253A%257Bsection.settings.title_full%257D%253A%257D%22"  data-hub-attr-title_full >
+
+					{% assign current = blogs['news'] %}
+			 
+
+			{% assign limit = 3 %}
+
+			{% for item in current.articles limit:limit%}
+			<div class="lh-col-md-4">
+				<div class="lh-blog-item">
+					<div class="lh-blog--thumbnail">
+						<a href="{{item.url}}">
+							 
+								<img src="{{ item.image | img_url: '370x460', crop: 'center' }}" alt="Image">
+							 
+						</a>
+					</div>
+					<div class="lh-blog--body">
+						<div class="lh-blog--body-item">
+								<div class="lh-blog--tag">
+										{%if item.tags.size%}
+										<div class="lh-blog--tag">
+											{% assign tags = item.tags | join:', &nbsp;'%}
+											<a href="{{current.url}}">{{tags}}</a>
+										</div>
+									 
+										{% endif %}
+								</div>
+								<div class="lh-body--header">
+									<h3 class="lh-body--header__title">
+										<a href="{{item.url}}" class="link">
+										<span class="underline">	{{item.title}}</span>
+										</a>
+									</h3>
+								</div>
+								
+						</div>
+						
+						
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+			<div class="lh-body--action">
+				<p  class="lh-body--action__btn"  data-lhi="read_more" data-lhi-child="a"><a href="#" data-ga-action="tracking" data-ga-label="Label button" data-lhlink>VIEW ALL</a></p>
+			</div></div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+
+
+
+  </section>
+</div>
+ {%schema%} 
+{"locales":{"en":{"FbvtMUXqYe":{"lh_2q_title":"A Blog about Collecting Pok\u00e9mon Cards..."},"oynp7yu8x8":{"heading":"Shop our Pok\u00e9mon Card Collections","lh_ku5mxb_title":"Pok\u00e9mon Sealed","lh_ku5mxa_title":"Pok\u00e9mon Pre-Orders","lh_ku5mx9_title":"Pok\u00e9mon Accessories","lh_ku5mx8_title":"Pok\u00e9mon Singles"},"ws59l8ljfl":{"title":"Other Articles You May Enjoy"}}},"name":"Main Blog Danireon"}
+ {%endschema%}

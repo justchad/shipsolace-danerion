@@ -1,0 +1,95 @@
+/* .featured-collection-section {
+    overflow: hidden;
+} */
+
+.featured-collection-section .flickity-viewport {
+    overflow: visible;
+}
+
+.heading-sale-counter {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    gap: 10px;
+}
+
+.countdown-content-box-sale {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 5px;
+    align-items: center;
+}
+
+.countdown-timer-sale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.heading-sale-counter .section-title {
+    padding: 0;
+}
+
+.countdown-timer-sale div {
+    padding: 8px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    background: var(--sale-bg-color);
+    margin: 0 2px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.countdown-timer-sale div span {
+    font-size: var(--smallText);
+    color: var(--counter-button-text-color);
+    line-height: 14px;
+}
+
+.countdown-timer-sale div .separator {
+    margin-left: 5px;
+}
+
+.countdown-richtext {
+    font-size: var(--smallText);
+    margin-right: 5px;
+    color: var(--sale-text-color);
+}
+
+.countdown-timer-sale div .count-number {
+    font-size: var(--smallText);
+    font-weight: bold;
+}
+
+@media screen and (min-width:1281px) {
+    .featured-collection-section .flickity-prev-next-button.previous {
+        left: -12px;
+    }
+    .featured-collection-section .flickity-prev-next-button.next {
+        right: -12px;
+    }
+}
+
+@media screen and (max-width:767px) {
+    .featured-collection-section .container {
+        padding: 0 10px;
+    }
+    .heading-sale-counter {
+        flex-wrap: wrap;
+        padding-bottom: 15px;
+        justify-content: flex-start;
+    }
+    .heading-sale-counter .show-sale {
+        margin-bottom: 5px;
+    }
+    .featured-collection-section .flickity-prev-next-button.next {
+        right: 5px;
+    }
+    .featured-collection-section .flickity-prev-next-button.previous {
+        left: 5px;
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "appName": "Solace Shipping Protection",
+  "siteName": "Danireon Cards & Games",
+  "siteBaseTheme": "Starlite",
+  "cartProductTitle": "Solace Shipping Protection",
+  "options": {
+    "hideCartProduct": true,
+    "enableScript": true
+  },
+  "update": {
+    "protectionLabel": "Danireon Cards & Games is not responsible for lost, stolen, or damaged items if Solace Shipping Protection is not selected.",
+    "toggleColors": {
+      "on": "#ff0708",
+      "off": "#062143"
+    },
+    "toggleBorder": "1px solid #888"
+  }
+}

@@ -1,0 +1,376 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" color-mode="light">
+  <head>
+    <meta name="google-site-verification" content="TTSp_e4-z0HcfVo-_Ff5MfTkn5FyES63_USfRpzuE_8" />
+{% include 'hyperspeed-imports' %}
+
+{% render 'hs-critical-css' %}
+
+ {%- render 'layouthub_header' -%}
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    {% render 'meta-tags' %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+    
+    {%- unless settings.header_font.system? and settings.body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+    {%- comment smartseo_integration_begin_meta_data -%}{%- endcomment smartseo_integration_end_meta_data -%}
+      <title>
+      {{ page_title }}
+      {%- if current_tags %}
+        &ndash; tagged "{{ current_tags | join: ', ' }}"
+      {%- endif -%}
+      {%- if current_page != 1 %}
+        &ndash; Page {{ current_page -}}
+      {%- endif -%}
+      {%- unless page_title contains shop.name %}
+        &ndash; {{ shop.name -}}
+      {%- endunless -%}
+    </title>
+    {% if page_description %}
+      {%- comment smartseo_integration_begin_meta_data -%}{%- endcomment smartseo_integration_end_meta_data -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {% render 'style-variables' %}
+    {% render 'theme-variables' %}
+    {%- unless settings.type_body_font.system? -%}
+      <link
+        rel="preload"
+        as="font"
+        href="{{ settings.type_body_font | font_url }}"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+    {%- unless settings.type_header_font.system? -%}
+      <link
+        rel="preload"
+        as="font"
+        href="{{ settings.type_header_font | font_url }}"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+    {% render 'rapid-search-settings' %}
+
+    <style>
+
+      div:has(> [id*="solace_shipping_protection_star_rating"]) {
+        display: none !important;
+      }
+
+    </style>
+</head>
+  <body class="">
+    <a class="unstyled-link skip-to-content-link button focus-inside{% if settings.enable_button_shadow %} button-shadow{% endif %}" href="#MainContent">
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+    <div class="body-wrapper">
+      {% sections 'header-group' %}
+      
+      {% if settings.enable_dl_mode_toggle %}
+        <script>
+          if (localStorage.darkMode == 'true') {
+            document.querySelector('html').setAttribute('color-mode', 'dark');
+            const dlTogglecheckboxes = document.querySelectorAll('[data-dark-toggle]');
+            Array.from(dlTogglecheckboxes).forEach(function(checkbox){
+              checkbox.checked = true;
+            })
+          }
+        </script>
+      {% endif %}
+
+      <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+        <!--LayoutHub-Workspace-Start-->{{ content_for_layout }}<!--LayoutHub-Workspace-End-->
+      </main>
+      {% liquid
+        sections 'footer-group'
+        section 'age-verification'
+        section 'newsletter-offer-popup'
+        if settings.quickview
+          section 'product-quick-view'
+        endif
+        section 'compare-products-content'
+        if template != 'cart'
+          render 'cart-drawer'
+        endif
+        render 'scroll-top'
+      %}
+    {% unless settings.atc_alert == 'none' %}
+      <audio id="cartAlert">
+        {% assign tuneURL = settings.atc_alert | append: '.mp3' | asset_url %}
+        <source src="{{ tuneURL }}" type="audio/mpeg">
+      </audio>
+    {% endunless %}
+    </div>
+    {% if template == 'cart' and settings.enable_confetti_effect %}    
+      <div class="confetti-container-wrapper">
+          <div class="confetti-container"></div>
+      </div>
+    {% endif %}
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        AOS.init({
+          easing: 'ease',
+          once: true,
+          duration: 1000,
+          offset: 60,
+          disableMutationObserver: true,
+        });  
+        new universalParallax().init({
+          speed:10
+        });
+      })
+    </script>
+
+    {%- render 'layouthub_footer' -%}
+
+    {% render 'solace-widget' %}
+
+    <script>
+
+      // Reload the Cart page shortly after any quantity change (input or +/- buttons).
+document.addEventListener("DOMContentLoaded", function () {
+  // Run only on the cart page (handles /cart and /cart?foo=bar)
+  const onCartPage = /^\/cart(?:\/|$)/.test(window.location.pathname);
+  if (!onCartPage) return;
+
+  const DELAY_MS = 600; // 300–800ms is typical for AJAX themes
+  let scheduled = false;
+
+  const scheduleReload = () => {
+    if (scheduled) return;          // prevent double reloads
+    scheduled = true;
+    setTimeout(() => location.reload(), DELAY_MS);
+  };
+
+  // 1) Quantity input typed or changed
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.matches('input[name="updates[]"], input.quantity-input, input.ajax-cart-update')) {
+      scheduleReload();
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target && e.target.matches('input[name="updates[]"], input.quantity-input, input.ajax-cart-update')) {
+      // fires as user types or when theme updates value programmatically
+      scheduleReload();
+    }
+  });
+
+  // 2) +/- buttons clicked
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest('[data-quantity-increment],[data-quantity-decrement], .quantity-button.ajax-cart-update');
+    if (btn) scheduleReload();
+  });
+});
+
+
+    </script>
+
+    {% comment %} <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const appName = 'Solace Shipping Protection';
+          const siteName = 'Danireon Cards & Games';
+          const siteBaseTheme = 'Starlite';
+
+          const solace = {
+            location: {
+              current: '[id*="solace_shipping_protection_star_rating"] span',
+              drawerTarget: '.cart-drawer-content-footer-inner',
+            },
+            cartProductTitle: 'Solace Shipping Protection',
+            update: {
+              protectionLabel: `${siteName} is not responsible for lost, stolen, or damaged items\nif ${appName} is not selected.`,
+              toggleColors: { on: '#ff0708', off: '#062143' },
+              toggleBorder: '1px solid #888',
+            },
+            selectors: {
+              mainRow: '.app-protect-widget-cart-page-title > .app-protect-widget-checkbox .box > div:first-child',
+              titleWrapper: '.app-protect-widget-checkbox .box div span',
+              protectionWrapper: '#protection-text',
+              checkboxWrapper: '.app-protect-widget-checkbox',
+              toggleWrapper: '.switch .slider',
+              toggleInput: '#order-protection-mini-cart',
+              cartDrawerItems: '.cart-item',
+              cartDrawerTitle: '.product-title',
+              cartDrawerContainer: '.cart-drawer-content',
+              cartPageItems: '.cart-details-item',
+              cartPageTitle: '.cart-item-details .product-title',
+              cartFormWrapper: '.cart-form-wrapper',
+            },
+            style: {
+              mainRow: { display: 'flex', justifyContent: 'flex-end', alignItems: 'center', width: '100%' },
+              shipText: { color: '#062143', fontWeight: '600' },
+              protectionLabel: { color: '#062143', textAlign: 'right', display: 'block', marginLeft: 'auto', marginTop: '0.25rem' },
+              checkboxWrapper: { display: 'flex', justifyContent: 'flex-end' },
+              toggle: { transition: '0.4s' },
+              cartPageWrapper: { marginTop: '3rem', marginBottom: '1rem' },
+            },
+            options: { hideCartProduct: true, enableScript: true },
+          };
+
+          const $ = (root, selector) => (root ? root.querySelector(selector) : null);
+          let widgetProcessed = false;
+          let lastCartState = '';
+          let observer = null;
+
+          function log(msg) { console.log(`[${appName}] ${msg}`); }
+
+          function styleToggle(slider, input) {
+            if (!slider || !input) return;
+            slider.style.transition = solace.style.toggle.transition;
+            slider.style.border = solace.update.toggleBorder;
+            const updateColor = () => (slider.style.backgroundColor = input.checked ? solace.update.toggleColors.on : solace.update.toggleColors.off);
+            updateColor();
+            input.addEventListener('change', updateColor);
+          }
+
+          function hideProduct(container, itemSelector, titleSelector, title) {
+            if (!solace.options.hideCartProduct) return;
+            container.querySelectorAll(itemSelector).forEach((item) => {
+              const productTitle = $(item, titleSelector);
+              if (productTitle?.textContent.includes(title)) item.style.display = 'none';
+            });
+          }
+
+          function setupWidget() {
+            if (!solace.options.enableScript) return;
+            const widget = document.querySelector(solace.location.current);
+            if (!widget || widget.dataset.processed === 'true') return;
+
+            const isCartPage = window.location.pathname === '/cart';
+            log(`Setting up widget. Cart page: ${isCartPage}`);
+
+            // --- CART PAGE LOGIC ---
+            if (isCartPage) {
+              const instructionNote = document.querySelector('.instruction-note');
+              if (instructionNote) {
+                let wrapper = document.querySelector('.cart-solace-shipping');
+                if (!wrapper) {
+                  wrapper = document.createElement('div');
+                  wrapper.className = 'cart-solace-shipping';
+                  Object.assign(wrapper.style, solace.style.cartPageWrapper);
+                  instructionNote.insertAdjacentElement('afterend', wrapper);
+                }
+                wrapper.appendChild(widget);
+
+                // Apply widget styling
+                const mainRow = $(widget, solace.selectors.mainRow);
+                if (mainRow) Object.assign(mainRow.style, solace.style.mainRow);
+
+                const shipText = $(widget, solace.selectors.titleWrapper);
+                if (shipText) Object.assign(shipText.style, solace.style.shipText);
+
+                const protectionLabel = $(widget, solace.selectors.protectionWrapper);
+                if (protectionLabel && mainRow) {
+                  protectionLabel.textContent = solace.update.protectionLabel;
+                  Object.assign(protectionLabel.style, solace.style.protectionLabel);
+                }
+
+                const checkboxWrapper = $(widget, solace.selectors.checkboxWrapper);
+                if (checkboxWrapper) Object.assign(checkboxWrapper.style, solace.style.checkboxWrapper);
+
+                styleToggle($(widget, solace.selectors.toggleWrapper), $(widget, solace.selectors.toggleInput));
+
+                // Hide Solace product on cart page
+                hideProduct(document, solace.selectors.cartPageItems, solace.selectors.cartPageTitle, solace.cartProductTitle);
+
+                // Observe cart page for dynamic updates (remove / quantity changes)
+                const cartFormWrapper = document.querySelector(solace.selectors.cartFormWrapper);
+                if (cartFormWrapper) {
+                  new MutationObserver(() => hideProduct(document, solace.selectors.cartPageItems, solace.selectors.cartPageTitle, solace.cartProductTitle))
+                    .observe(cartFormWrapper, { childList: true, subtree: true });
+                }
+              }
+            } 
+            // --- CART DRAWER LOGIC ---
+            else {
+              const drawerTarget = document.querySelector(solace.location.drawerTarget);
+              if (drawerTarget && !drawerTarget.contains(widget)) drawerTarget.prepend(widget);
+
+              const mainRow = $(widget, solace.selectors.mainRow);
+              if (mainRow) Object.assign(mainRow.style, solace.style.mainRow);
+
+              const shipText = $(widget, solace.selectors.titleWrapper);
+              if (shipText) Object.assign(shipText.style, solace.style.shipText);
+
+              const protectionLabel = $(widget, solace.selectors.protectionWrapper);
+              if (protectionLabel && mainRow) {
+                protectionLabel.textContent = solace.update.protectionLabel;
+                Object.assign(protectionLabel.style, solace.style.protectionLabel);
+              }
+
+              const checkboxWrapper = $(widget, solace.selectors.checkboxWrapper);
+              if (checkboxWrapper) Object.assign(checkboxWrapper.style, solace.style.checkboxWrapper);
+
+              styleToggle($(widget, solace.selectors.toggleWrapper), $(widget, solace.selectors.toggleInput));
+
+              // Hide Solace product in cart drawer
+              hideProduct(document, solace.selectors.cartDrawerItems, solace.selectors.cartDrawerTitle, solace.cartProductTitle);
+
+              // Observe drawer updates
+              const cartContainer = document.querySelector(solace.selectors.cartDrawerContainer);
+              if (cartContainer) {
+                new MutationObserver(() => {
+                  const currentState = cartContainer.innerHTML;
+                  if (currentState !== lastCartState) {
+                    lastCartState = currentState;
+                    log('Cart drawer updated. Reapplying widget.');
+                    widgetProcessed = false;
+                    setupWidget();
+                  }
+                }).observe(cartContainer, { childList: true, subtree: true });
+              }
+            }
+
+            widget.dataset.processed = 'true';
+            widgetProcessed = true;
+          }
+
+          // --- INIT ---
+          setTimeout(setupWidget, 300);
+          observer = new MutationObserver(setupWidget);
+          observer.observe(document.body, { childList: true, subtree: true });
+
+          // --- CART TOGGLE RE-OPEN ---
+          (function () {
+            let toggleTriggered = false;
+            const toggle = document.getElementById('order-protection-mini-cart');
+            if (!toggle) return;
+            toggle.addEventListener('change', () => { toggleTriggered = true; });
+            document.addEventListener('cart:updated', () => {
+              if (toggleTriggered) {
+                const cartButton = document.querySelector('a[data-side-drawer-open]');
+                if (cartButton) cartButton.click();
+                toggleTriggered = false;
+              }
+            });
+          })();
+        });
+      </script> {% endcomment %}
+    
+ </body>
+</html>
